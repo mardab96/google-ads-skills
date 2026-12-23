@@ -138,7 +138,7 @@ Avoid scaling when:
 
 - performance is efficient only because of brand-heavy traffic,
 - conversion volume is too low to trust,
-- recent changes are still learning,
+- results have not settled after a recent change,
 - conversion lag is significant,
 - campaign is rank-limited rather than budget-limited,
 - target CPA or tROAS is unrealistic.
@@ -154,7 +154,7 @@ Consider reducing or pausing when:
 
 ## Budget increase guidance
 
-Cadence: one increment per 72 hours or one conversion-delay window, whichever is longer [heuristic]; each 20%+ change can re-enter learning, so judge the effect only after the window closes. Do not move tCPA / tROAS targets and budgets in the same step - one variable at a time; when scaling with a target, expect to loosen the target slightly as volume grows and say so in the plan. 2026 note: campaigns exposed to the September 2026 AI Max auto-upgrade (DSA, auto-created assets, campaign-level broad match) should not anchor a long scaling program without naming the upgrade as a moving part.
+Cadence: one increment per 72 hours or one conversion-delay window, whichever is longer [heuristic]; Google says budget changes do not trigger the Learning status, but results still need time to settle, so judge the effect only after the window closes. Do not move tCPA / tROAS targets and budgets in the same step - one variable at a time; when scaling with a target, expect to loosen the target slightly as volume grows and say so in the plan. 2026 note: campaigns exposed to the September 2026 AI Max auto-upgrade (DSA, auto-created assets, campaign-level broad match) should not anchor a long scaling program without naming the upgrade as a moving part.
 
 Use conservative scaling by default:
 
@@ -230,6 +230,6 @@ Name the exports or fields that were missing and which verdict each one would fi
 - Do not recommend adding budget based only on strong CPA or ROAS; require evidence of additional available demand.
 - Do not treat lost IS due to budget as automatic scale permission if efficiency is weak.
 - Do not cut strategic campaigns without labeling the trade-off.
-- Do not recommend large budget jumps without explaining learning and efficiency risk.
+- Do not recommend large budget jumps without explaining the efficiency risk and the time results need to settle.
 - Always separate guaranteed budget movement from estimated performance impact.
 - When a threshold in this skill does not fit the account's volume or vertical, say which one you adjusted and why.

@@ -3,6 +3,18 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [2.2.1] - 2026-12-23
+
+### Fixed
+- What Google says about the Learning status, checked against
+  [its help page](https://support.google.com/google-ads/answer/13020501).
+  Budget and target changes do not trigger it. A new or reactivated bid
+  strategy, moving campaigns, ad groups or keywords, or a significant change to
+  the conversion goals can. It never lasts more than 7 days. Fixed in the
+  scaling, bidding, account structure and Performance Max skills.
+- The 14-day waits in the bidding and Performance Max examples are now named as
+  our own rule of thumb. The values are unchanged.
+
 ## [2.2.0] - 2026-08-03
 
 ### Added

@@ -148,7 +148,7 @@ Prefer migration over rebuild when:
 - changes can be made gradually,
 - the business cannot tolerate volume disruption.
 
-Migration mechanics every consolidation plan must state: what happens to shared negative lists, audiences, and historical data (significant edits reset learning), how budget carries over, what the naming becomes, and a cap of 2-3 structural changes per week so reads stay clean [heuristic]. A merge is only recommended when the merged campaign clears the volume floor; merging two starving campaigns into one starving campaign is not a fix.
+Migration mechanics every consolidation plan must state: what happens to shared negative lists, audiences, and historical data (moving campaigns, ad groups or keywords can trigger the Learning status for up to 7 days), how budget carries over, what the naming becomes, and a cap of 2-3 structural changes per week so reads stay clean [heuristic]. A merge is only recommended when the merged campaign clears the volume floor; merging two starving campaigns into one starving campaign is not a fix.
 
 ## Practical example
 
