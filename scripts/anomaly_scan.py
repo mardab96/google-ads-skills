@@ -13,7 +13,7 @@ Usage:
 
 Exit codes: 0 ok, 2 could not read input.
 """
-import argparse, csv, math, sys
+import argparse, csv, math, re, sys
 from datetime import datetime
 from collections import defaultdict
 
@@ -31,11 +31,13 @@ def is_total_row(row, name_col=None):
 
 _NUMBER_MARKS = str.maketrans({"$": None, "%": None, "٬": None, "٫": ".", "٪": None})
 
-def num(v):
+def num(v, whole=False):
     """Parse a cell. Blank or unparseable returns None: missing is not zero.
     A decimal comma (1.234,56 or 12,50) is None too: dropping that comma would
-    change the amount."""
+    change the amount. So is 1.234 in a whole-number column: it means 1234."""
     v = str(v or "").translate(_NUMBER_MARKS).strip()
+    if whole and re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", v):
+        return None
     head, comma, tail = v.rpartition(",")
     if comma and ("." in head or len(tail.split(".")[0]) != 3):
         return None
@@ -105,7 +107,7 @@ def main():
         day = daily[camp].setdefault(d.date(), {})
         for key, col in (("cost", c_cost), ("clicks", c_clicks), ("conversions", c_conv)):
             if col:
-                v = num(r.get(col))
+                v = num(r.get(col), whole=key == "clicks")
                 prev = day.get(key, 0.0)
                 # any blank/unparseable row makes that day's metric unknown
                 day[key] = None if (v is None or prev is None) else prev + v

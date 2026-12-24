@@ -3,6 +3,11 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [2.3.1] - 2026-12-24
+
+### Fixed
+- `scripts/anomaly_scan.py` and `scripts/spike_decompose.py` no longer guess when clicks have a dot between thousands, such as `1.234`. They mark the clicks as missing and give no result for them. Before, they read 1.234 clicks instead of 1234. Export your file without the dot.
+
 ## [2.3.0] - 2026-10-12
 
 Refresh.
