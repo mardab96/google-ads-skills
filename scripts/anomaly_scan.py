@@ -17,8 +17,11 @@ import argparse, csv, math, sys
 from datetime import datetime
 from collections import defaultdict
 
+_NUMBER_MARKS = str.maketrans({",": None, "$": None, "%": None, "٬": None, "٫": ".", "٪": None})
+
+
 def num(v):
-    v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
+    v = str(v or "").translate(_NUMBER_MARKS).strip()
     try:
         return float(v)
     except ValueError:
