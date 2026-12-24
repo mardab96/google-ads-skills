@@ -71,7 +71,7 @@ If the user only has partial access, start with item level issues and the item I
 2. Confirm the catalogue size and how many items are currently active and serving, not merely uploaded. The gap between those two numbers is often the entire finding.
 3. Confirm the feed update mechanism and cadence. Price and availability drift is a function of update frequency.
 4. Confirm the conversion action and whether revenue values are passed. Feed segmentation for bidding is meaningless without value data.
-5. Note that Dynamic Search Ads, automatically created assets, and campaign-level broad match are subject to auto-upgrade to AI Max from September 2026, which increases how much Google infers from supplied data rather than from advertiser targeting. Feed quality becomes more load-bearing under that shift, not less.
+5. Note that automatically created assets and campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 and Dynamic Search Ads from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; AI Max increases how much Google infers from supplied data rather than from advertiser targeting. Feed quality becomes more load-bearing under that shift, not less.
 6. Exclude data inside the conversion lag window before judging any product's performance.
 
 ## Analysis workflow
@@ -152,7 +152,7 @@ Blocking threshold starting point: disapprovals or critical warnings touching 5%
 
 ## Practical example
 
-A homeware retailer runs Shopping and one Performance Max campaign on a catalogue of 4,200 items, spending roughly $22K per month against a target ROAS of 400%. The complaint is that Performance Max spends nearly all of its budget on the same twelve products.
+Illustrative made-up account, not a real advertiser. A homeware retailer runs Shopping and one Performance Max campaign on a catalogue of 4,200 items, spending roughly $22K per month against a target ROAS of 400%. The complaint is that Performance Max spends nearly all of its budget on the same twelve products.
 
 Layer 1 finds 380 disapproved items, of which 310 share one reason: image with promotional text overlay, applied by a seasonal campaign the merchandising team ran through the product image tool. Those 310 items represent a small share of catalogue count but include two of the top five selling categories.
 
@@ -224,4 +224,4 @@ List what was missing and which conclusion it prevented.
 - Never recommend increasing budget on a feed classified as blocking. The extra spend concentrates rather than expands.
 - Sample price and availability against the live site rather than trusting the feed's own values.
 - When a threshold here does not fit the catalogue size or vertical, say which one you adjusted and why.
-- Flag the September 2026 AI Max upgrade exposure before recommending structural work that the upgrade would undo.
+- Flag AI Max auto-upgrade exposure (see the pre-analysis note for dates) before recommending structural work that the upgrade would undo.

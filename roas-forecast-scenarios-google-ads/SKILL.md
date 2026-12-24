@@ -61,7 +61,7 @@ Business context to ask for explicitly:
 3. Identify structural breaks in the history: tracking changes, bid strategy switches, major budget shifts, campaign type migrations. Data before a break is a different account and should be excluded or weighted down.
 4. Separate brand from non-brand where identifiable. Brand ROAS is close to inelastic to spend and will flatter any blended projection.
 5. Check headroom. If impression share loss is mostly rank-driven rather than budget-driven, extra spend buys less than a linear model implies, and this must be stated in the assumptions.
-6. Check 2026 platform exposure. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026. A 90-day forecast crossing that date carries a named structural uncertainty and must say so.
+6. Check 2026 platform exposure. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. A 90-day forecast crossing an upgrade date carries a named structural uncertainty and must say so.
 7. Confirm what is being forecast: the account, a campaign set, or one campaign. Forecasting a blend and reporting it as a campaign number is a common and avoidable error.
 
 ## Analysis workflow
@@ -141,13 +141,13 @@ Widen the bands, do not narrow the story, when:
 - the horizon is 60 or 90 days rather than 30,
 - the scenario increases spend beyond observed levels,
 - headroom is rank-limited rather than budget-limited,
-- the window crosses the September 2026 AI Max auto-upgrade for exposed campaigns.
+- the window crosses an AI Max auto-upgrade date for exposed campaigns (auto-created assets and campaign-level broad match: from September 2026; DSA: from February 2027).
 
 Band derivation method: optimistic and pessimistic come from the baseline's own variability - use +/-1 standard deviation of the trailing 90-day efficiency (CPA or ROAS) for the near horizon, widening by roughly half a standard deviation per additional 30 days of horizon [heuristic]. State the numbers used so the reader can reproduce the bands.
 
 ## Practical example
 
-A retail account has 14 months of history, verified tracking, and spends about $40K/month at a blended 3.8x ROAS against a 4.0x target. The client asks whether increasing budget 50% still hits target within 90 days.
+Illustrative made-up account, not a real advertiser. A retail account has 14 months of history, verified tracking, and spends about $40K/month at a blended 3.8x ROAS against a 4.0x target. The client asks whether increasing budget 50% still hits target within 90 days.
 
 Baseline work removes two months around a site migration and separates brand from non-brand. Brand runs at 11.2x on 18% of spend. Non-brand runs at 2.2x on 82%. The blended 3.8x was never the operating number, and every scenario is therefore built on non-brand.
 
@@ -161,9 +161,9 @@ Ninety-day non-brand output, all figures as ranges:
 - moderate at $50K: optimistic 2.3x, expected 2.0x, pessimistic 1.7x
 - aggressive at $60K: optimistic 2.1x, expected 1.8x, pessimistic 1.4x, extrapolated
 
-Blended figures including brand land the moderate expected case near 3.4x, below the 4.0x target. Verdict: the 4.0x blended target is unlikely at a 50% increase on current efficiency. It becomes plausible only if non-brand conversion rate improves roughly 15% or the seasonal lift lands at the top of its historical range.
+Blended figures with brand spend held at its current $7,200 and 11.2x land the moderate expected case near 3.3x ($7,200 x 11.2 + $42,800 x 2.0 = $166,240 on $50,000), below the 4.0x target. Verdict: the 4.0x blended target is unlikely at a 50% increase on current efficiency. Even the optimistic band (2.3x non-brand) only reaches about 3.6x blended. Reaching 4.0x needs non-brand ROAS near 2.8x, which is $200,000 target revenue minus $80,640 brand revenue, divided by $42,800 non-brand spend, about 40% above the expected 2.0x. That is the size of improvement a conversion rate or margin fix would have to deliver; the forecast alone does not support it.
 
-Named invalidators: the seasonal index rests on two years, the 50% scenario has no observed precedent, one competitor was escalating in the last period, and two campaigns are exposed to the September 2026 auto-upgrade which sits inside the horizon.
+Named invalidators: the seasonal index rests on two years, the 50% scenario has no observed precedent, one competitor was escalating in the last period, and two campaigns are exposed to an AI Max auto-upgrade date that sits inside the horizon.
 
 ## Output format
 
@@ -231,5 +231,5 @@ List what was missing and which part of the forecast it weakened.
 - Do not forecast on unverified conversion tracking. Refuse and route instead.
 - Do not treat a pattern from a single year as established seasonality.
 - Do not forecast blended ROAS without disclosing the brand and non-brand mix that produces it.
-- Flag any platform change inside the forecast horizon, including the September 2026 AI Max auto-upgrade for exposed campaigns, as a named structural uncertainty.
+- Flag any platform change inside the forecast horizon, including an AI Max auto-upgrade for exposed campaigns (see the exposure check above for dates), as a named structural uncertainty.
 - When a threshold in this skill does not fit the account's volume or vertical, say which one you adjusted and why.

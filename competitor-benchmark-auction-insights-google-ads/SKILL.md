@@ -56,7 +56,7 @@ Note that auction insights availability varies by campaign type and by whether t
 2. Confirm the periods are comparable in length, seasonality, and campaign set. A month against a fortnight is not a trend.
 3. Pull the account's own change history first. If budget, bids, bid strategy, targeting, or ad copy changed in the window, an internal cause is live until it is ruled out.
 4. Check whether impression share loss is attributed to budget or to rank. This single split decides most of the diagnosis.
-5. Check 2026 platform exposure before recommending structural defence. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026, which changes the query surface and therefore the competitive set.
+5. Check 2026 platform exposure before recommending structural defence. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. An upgrade changes the query surface and therefore the competitive set.
 6. Confirm the user understands what these metrics are: they describe auctions the account also entered, not total market share. Never present them as market share.
 
 ## Analysis workflow
@@ -148,7 +148,7 @@ Validity caveats: auction insight shares on under ~1,000 impressions in the wind
 
 ## Practical example
 
-An ecommerce account spending roughly $26K/month reports that non-brand CPCs rose from $1.85 to $2.60 over one quarter while conversions fell 14%. The obvious reading is a competitor squeeze.
+Illustrative made-up account, not a real advertiser. An ecommerce account spending roughly $26K/month reports that non-brand CPCs rose from $1.85 to $2.60 over one quarter while conversions fell 14%. The obvious reading is a competitor squeeze.
 
 Layer 1 partly contradicts that. Search impression share fell from 42% to 31%, but the loss split shows budget-driven loss rose from 9% to 22% while rank-driven loss moved only from 49% to 47%. Change history shows the daily budget on the two largest campaigns was cut 20% eleven weeks ago during a cash-flow month. A meaningful share of the drop is self-inflicted.
 

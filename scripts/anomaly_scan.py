@@ -17,15 +17,32 @@ import argparse, csv, math, sys
 from datetime import datetime
 from collections import defaultdict
 
-_NUMBER_MARKS = str.maketrans({",": None, "$": None, "%": None, "٬": None, "٫": ".", "٪": None})
+TOTAL_LABELS = {"total", "totals", "grand total", "account total", "all campaigns"}
 
+def is_total_row(row, name_col=None):
+    """True for an export's own totals line, such as "Total: Campaigns".
+    Counting it next to the rows it sums would double every figure."""
+    for cell in (next(iter(row.values()), ""), row.get(name_col)):
+        label = str(cell or "").strip().casefold()
+        if label in TOTAL_LABELS or label.startswith(("total:", "total of ")):
+            print(f"NOTE: totals row left out: {cell}", file=sys.stderr)
+            return True
+    return False
+
+_NUMBER_MARKS = str.maketrans({"$": None, "%": None, "٬": None, "٫": ".", "٪": None})
 
 def num(v):
+    """Parse a cell. Blank or unparseable returns None: missing is not zero.
+    A decimal comma (1.234,56 or 12,50) is None too: dropping that comma would
+    change the amount."""
     v = str(v or "").translate(_NUMBER_MARKS).strip()
+    head, comma, tail = v.rpartition(",")
+    if comma and ("." in head or len(tail.split(".")[0]) != 3):
+        return None
     try:
-        return float(v)
+        return float(v.replace(",", ""))
     except ValueError:
-        return 0.0
+        return None
 
 def parse_date(s):
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%m/%d/%Y", "%Y/%m/%d"):
@@ -79,6 +96,8 @@ def main():
 
     daily = defaultdict(lambda: defaultdict(dict))  # campaign -> date -> metrics
     for r in rows:
+        if is_total_row(r, c_camp):
+            continue
         d = parse_date(r[c_date])
         if not d:
             continue
@@ -86,9 +105,12 @@ def main():
         day = daily[camp].setdefault(d.date(), {})
         for key, col in (("cost", c_cost), ("clicks", c_clicks), ("conversions", c_conv)):
             if col:
-                day[key] = day.get(key, 0.0) + num(r.get(col))
+                v = num(r.get(col))
+                prev = day.get(key, 0.0)
+                # any blank/unparseable row makes that day's metric unknown
+                day[key] = None if (v is None or prev is None) else prev + v
 
-    for camp, days_map in sorted(daily.items(), key=lambda kv: -sum(d.get("cost", 0) for d in kv[1].values())):
+    for camp, days_map in sorted(daily.items(), key=lambda kv: -sum(d.get("cost") or 0 for d in kv[1].values())):
         days = sorted(days_map)
         if len(days) < a.anomaly_days + 7:
             print(f"\n== {camp}: only {len(days)} days - needs_data")
@@ -101,19 +123,27 @@ def main():
             wd = [d for d in base if d.weekday() == anom[0].weekday()]
             if len(wd) >= a.min_baseline_points:
                 base, label = wd, f"same-weekday ({len(wd)})"
-        anom_conv = sum(days_map[d].get("conversions", 0) for d in anom)
+        anom_conv = sum(v for v in (days_map[d].get("conversions") for d in anom) if v is not None)
         print(f"\n== {camp} | baseline: {label} | anomaly: {anom[0]}..{anom[-1]}")
         print("| Metric | Base mean | SD | Anomaly | Z | Verdict |")
         print("|---|---:|---:|---:|---:|---|")
-        metrics = ["cost", "clicks", "conversions"]
+        # Only metrics whose columns exist in the export are scanned.
+        metrics = ["cost"]
+        if c_clicks:
+            metrics.append("clicks")
         if c_conv:
-            metrics.append("CPA")
+            metrics += ["conversions", "CPA"]
         for m in metrics:
             def val(d):
                 day = days_map[d]
                 if m == "CPA":
-                    return day.get("cost", 0) / day["conversions"] if day.get("conversions") else None
-                return day.get(m, 0.0)
+                    cost, conv = day.get("cost"), day.get("conversions")
+                    return cost / conv if (cost is not None and conv) else None
+                return day.get(m)
+            need = ("cost", "conversions") if m == "CPA" else (m,)
+            if any(days_map[d].get(k) is None for d in anom for k in need):
+                print(f"| {m} | - | - | - | - | missing in the anomaly window - not read as zero; fix the export |")
+                continue
             if m == "CPA" and anom_conv < 5 * a.anomaly_days:
                 print("| CPA | - | - | - | - | daily unreadable below ~5 conv/day; judge weekly [heuristic] |")
                 continue
@@ -124,7 +154,18 @@ def main():
                 print(f"| {m} | - | - | - | - | insufficient baseline |")
                 continue
             av = sum(avals) / len(avals)
-            z = (av - mean) / sd if sd else 0.0
+            tol = 1e-9 * max(1.0, abs(mean))
+            if sd <= tol:
+                # Constant baseline: Z is undefined (division by zero), not 0.
+                if abs(av - mean) <= tol:
+                    print(f"| {m} | {mean:,.2f} | {sd:,.2f} | {av:,.2f} | 0.0 | unchanged from a constant baseline - monitor |")
+                else:
+                    delta = f"{(av / mean - 1) * 100:+,.0f}%" if mean else "baseline was 0"
+                    print(f"| {m} | {mean:,.2f} | {sd:,.2f} | {av:,.2f} | undefined (SD 0) | "
+                          f"changed from a constant baseline ({delta}) - at least investigate; "
+                          f"judge by size of change and the change log, not by Z |")
+                continue
+            z = (av - mean) / sd
             if abs(z) < 2:
                 verdict = "within normal variance - monitor"
             elif abs(z) < 3:

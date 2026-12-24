@@ -156,16 +156,37 @@ Cannibalization risk:
 
 Every threshold below is a starting heuristic, not a Google rule. When one does not fit the account's volume or vertical, say which one you adjusted and why.
 
-- Brand cannibalization case: brand terms at 20%+ of search insights categories or spend while an active brand Search campaign exists [heuristic] -> recommend brand exclusions and state the tradeoff honestly: reported PMax ROAS will fall, and that fall is the previously hidden brand share, not new damage.
+- Brand-overlap candidate: branded-query conversions at 20%+ of the PMax search
+  terms report while an active brand Search campaign exists [heuristic] ->
+  `approval_needed` to consider a predeclared exclusion test. Search categories
+  do not establish branded spend, conversion share or incrementality. A PMax
+  ROAS change after an exclusion is an observed result to evaluate, not a
+  guaranteed reporting effect.
 - Asset group floor: groups under ~10-15 conversions per month are consolidation candidates [heuristic]; more groups than conversion volume can feed is the same fragmentation rule as campaigns.
 - Spend concentration: top products or one asset group absorbing 70%+ of spend [heuristic] is a flag - healthy when its own ROAS beats target, a feed-mix constraint when it merely matches average. Feed problems route to shopping-feed-qa-google-ads.
 - Signal outranks structure: with a weak, duplicated, or too-shallow conversion signal, no structural PMax recommendation stands until conversion-tracking-audit-google-ads passes - PMax amplifies whatever it is fed.
 - Channel-split inference without official reporting is labeled an estimate, every time.
-- 2026 exposure: campaigns with DSA, auto-created assets, or campaign-level broad match auto-upgrade to AI Max from September 2026; diagnosis of those campaigns names the upgrade as a moving part before recommending long structural work.
+- 2026 exposure: campaigns with auto-created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (DSA from February 2027) [platform guidance: Google Ads blog, updated 2026-06-11]; check the AI Max status in the account. Diagnosis of those campaigns names the upgrade as a moving part before recommending long structural work.
 
 ## Practical example
 
-D2C subscription brand running PMax + Search Brand campaigns, $24K/month total. ROAS dropped from 4.2 to 2.8 over 30 days. Claude diagnoses: search insights show 67% of PMax spend going to brand-heavy categories (significant cannibalization with $4K/month Search Brand campaign — PMax wins cheap branded conversions, Search Brand looks weaker by comparison); 3 of 7 asset groups under 5 conversions/month (insufficient for asset rotation and learning); audience signals are "website visitors" and "similar customers" only (no first-party CRM upload despite a 12k subscriber list); feed contains 4 disapproved products consuming impression spend; tROAS target was lowered from 3.5 to 2.5 six weeks ago, which expanded auctions into low-quality traffic. Health rating: not ready for scaling. Highest-priority fixes: (1) brand exclusion list, (2) consolidate 3 weak asset groups into 1 stronger, (3) upload CRM list as audience signal, (4) fix or remove 4 disapproved products, (5) raise tROAS back toward 3.5, then wait 14 days before judging the results (our rule of thumb; a target change does not trigger the Learning status). Scaling readiness: only after fixes 1–4 land.
+Illustrative made-up account, not a real advertiser. D2C subscription brand
+running PMax + Search Brand campaigns, $24K/month total. ROAS dropped from 4.2
+to 2.8 over 30 days. Claude diagnoses: search categories show brand-heavy
+labels, which is a reason to pull the PMax search terms report, not evidence of
+brand spend or cannibalization; 3 of 7 asset groups are under 5
+conversions/month; audience signals are "website visitors" and "similar
+customers" only (no first-party CRM upload despite a 12k subscriber list); four
+products are currently disapproved, so they cannot currently serve for the
+affected Shopping destination and need a dated report before any historical
+impact is claimed; tROAS was lowered from 3.5 to 2.5 six weeks ago, a delivery
+change to investigate rather than a proven cause. Health rating: not ready for
+scaling. Highest-priority fixes: (1) pull the search terms report and
+predeclare the brand-overlap decision, (2) consolidate weak asset groups only
+after conversion-tracking review, (3) upload CRM list as audience signal, (4)
+resolve the four disapprovals for their affected destinations, (5) review the
+tROAS change once its results have settled. Scaling readiness: only after the
+evidence gaps and blocking issues are resolved.
 
 ## Output format
 

@@ -60,7 +60,7 @@ If the Google Ads MCP server or API access is available, pull the `change_event`
 2. Define the two windows precisely and state them in the output. A vague comparison produces a vague cause.
 3. Check the conversion lag window. The most common false spike in paid search is a recent window whose conversions have not finished arriving. If the spike window sits inside the lag, say so and stop. There may be nothing to diagnose.
 4. Confirm which conversion actions are primary in both windows. If that set changed, the two CPA figures are not comparable.
-5. Check 2026 upgrade exposure. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026, and an upgrade event is itself a candidate cause.
+5. Check 2026 upgrade exposure. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. An upgrade event is itself a candidate cause.
 6. Note any known deprecations in the window. Call-only ads were deprecated in February 2026, and Video Action and Discovery campaigns were replaced by Demand Gen, so a campaign that stopped serving may reflect a platform change rather than an account problem.
 
 ## Analysis workflow
@@ -93,7 +93,7 @@ CPA can rise with no single campaign getting worse, purely because spend moved t
 
 Evidence to look for: stable per-campaign CPA alongside a changed distribution of spend, brand share of spend falling, a cheap campaign becoming budget-limited, a new expensive campaign launching, a device or geographic mix change.
 
-Test this by recomputing account CPA on the spike window using baseline spend weights. If most of the gap disappears, the cause is mix, not decay.
+Test this by recomputing account CPA on the spike window with each segment keeping its spike-window CPA but the money split as in the baseline (formula under "Mix-shift formula" below). If most of the gap disappears, the cause is mix, not decay.
 
 ### Cause 4: Auction pressure
 
@@ -143,23 +143,23 @@ Do not issue a diagnosis when:
 
 Prefer a small number of confirmed causes over a complete list of possible ones. Multiple causes commonly coexist, and saying so is more useful than forcing one.
 
-Mix-shift formula (the step operators fumble): for each segment, baseline spend weight x that segment's spike CPA, summed over segments with spike conversions - a weighted arithmetic mean of segment CPAs, which is what `../scripts/spike_decompose.py` computes (not a re-blended cost/conversions ratio). Verdict threshold: if the reweighted CPA sits within 30% of the baseline-to-spike distance from baseline, the move is mostly mix [heuristic - the script's own threshold]. If the reweighted CPA is close to baseline, the spike is mix (money moved to worse segments), not deterioration inside segments. `../scripts/spike_decompose.py` computes this and the CPC-vs-CVR split deterministically.
+Mix-shift formula (the step operators fumble): the counterfactual is a re-blended cost-over-conversions ratio, not an average of CPAs. For each segment i, expected conversions at the baseline money split = base_cost_i x spike_conv_i / spike_cost_i. Counterfactual CPA = total baseline cost / sum of those expected conversions (equivalently, 1 / sum of baseline spend share x spike conversions per currency unit). A spend-weighted arithmetic mean of segment CPAs is wrong: it overweights segments with high CPA and, if segments without spike conversions are dropped, hides the worst ones. A segment that was paid and had zero spike conversions contributes zero expected conversions and stays in the sum. A segment with baseline spend but no spike-window spend has no observable spike CPA: report needs_data, do not invent one. If total expected conversions are zero the counterfactual is undefined. Check on two segments: A base cost 100 / 10 conv and B base cost 100 / 2 conv; spike A 20 / 2 and B 180 / 3.6. Each segment's CPA is unchanged (10 and 50), so the counterfactual must equal the baseline: 200 / (100x2/20 + 100x3.6/180) = 200 / 12 = 16.67, against a blended spike CPA of 35.71, all of it mix. Verdict threshold: if the counterfactual CPA sits within 30% of the baseline-to-spike distance from baseline, the move is mostly mix [heuristic - the script's own threshold]. `../scripts/spike_decompose.py` computes the counterfactual, the within-segment and mix effects, and the CPC-vs-CVR split deterministically.
 
 ## Practical example
 
-An account spending roughly $22K a month at a target CPA of $110 reports CPA rising from $104 to $187 in a two-week window. The client assumes competitors are bidding harder.
+Illustrative made-up account, not a real advertiser. An account spending roughly $22K a month at a target CPA of $110 reports CPA rising from $105 to $187 in a two-week window. The client assumes competitors are bidding harder.
 
-Decomposition rules that out immediately. CPC moved from $4.10 to $4.35, a modest rise. Conversion rate fell from 3.9% to 2.2%. This is a conversion problem, not an auction problem, and the competitor theory is excluded in the first step.
+Decomposition rules that out immediately. CPC moved from $4.10 to $4.30, a modest rise. Conversion rate fell from 3.9% to 2.3% (CPA = CPC / conversion rate: 4.10 / 0.039 = 105 and 4.30 / 0.023 = 187). This is a conversion problem, not an auction problem, and the competitor theory is excluded in the first step.
 
-Cause 1 partly confirms. One of three primary conversion actions, a phone-call action, recorded 84 conversions in the baseline window and 11 in the spike window, while call-related click volume held steady. A site release dated two days before the deviation began matches the drop. This alone accounts for roughly $44 of the $83 CPA gap, and it is not a performance problem at all, it is unrecorded conversions.
+Cause 1 partly confirms. One of three primary conversion actions, a phone-call action, recorded 84 conversions in the baseline window and 11 in the spike window, while call-related click volume held steady. A site release dated two days before the deviation began matches the drop. This alone accounts for roughly $44 of the $82 CPA gap, and it is not a performance problem at all, it is unrecorded conversions.
 
 Cause 2 confirms a second contributor. Change history shows a target CPA reduction on the largest campaign, applied one day into the window. Spend fell 22% on that campaign, which was the account's cheapest converter, pushing the mix toward two expensive campaigns.
 
-Cause 3 quantifies that mix effect. Recomputing spike-window CPA at baseline spend weights gives $157 rather than $187, so roughly $30 of the gap is mix rather than decay.
+Cause 3 quantifies that mix effect. Segment CPAs are taken from the spike window, the money split from the baseline, and the result is re-blended as total baseline cost over expected conversions: $157 rather than $187, so roughly $30 of the gap is mix rather than decay. $157 is still well above the $105 baseline, which is why the call tag and not mix is the first fix. The tag loss also inflates the spike-window segment CPAs, so the $44 and $30 overlap somewhat; the split is an order of magnitude, not an accounting identity.
 
 Causes 4 through 7 are examined and returned as excluded or possible. Impression share lost to rank moved by under two points. Auction insights show no new entrant. Prior-year data shows no equivalent seasonal dip.
 
-The delivered diagnosis: two confirmed causes, a broken call conversion tag and a mix shift caused by a bid target change, together explaining most of the gap, with roughly $9 unexplained and labelled as such. The recommended sequence is to fix the tag first and re-measure before touching bids, because the target reduction that caused the mix shift was itself a response to a CPA that was never real.
+The delivered diagnosis: two confirmed causes, a broken call conversion tag and a mix shift caused by a bid target change, together explaining most of the gap, with roughly $8 unexplained and labelled as such (44 + 30 + 8 = 82). The recommended sequence is to fix the tag first and re-measure before touching bids, because the target reduction that caused the mix shift was itself a response to a CPA that was never real.
 
 ## Output format
 

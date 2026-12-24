@@ -145,7 +145,7 @@ Avoid scaling when:
 
 Consider reducing or pausing when:
 
-- spend exceeds 1.5–2.0x target CPA with no conversions and sufficient data,
+- spend exceeds 1.5–2.0x target CPA with no conversions and sufficient data (floor and its tag live in wasted-spend-finder-google-ads) [heuristic],
 - ROAS is persistently below threshold,
 - query mix is poor,
 - conversion quality is poor,
@@ -154,7 +154,7 @@ Consider reducing or pausing when:
 
 ## Budget increase guidance
 
-Cadence: one increment per 72 hours or one conversion-delay window, whichever is longer [heuristic]; Google says budget changes do not trigger the Learning status, but results still need time to settle, so judge the effect only after the window closes. Do not move tCPA / tROAS targets and budgets in the same step - one variable at a time; when scaling with a target, expect to loosen the target slightly as volume grows and say so in the plan. 2026 note: campaigns exposed to the September 2026 AI Max auto-upgrade (DSA, auto-created assets, campaign-level broad match) should not anchor a long scaling program without naming the upgrade as a moving part.
+Cadence: one increment per 72 hours or one conversion-delay window, whichever is longer [heuristic]; Google says budget changes do not trigger the Learning status, but results still need time to settle, so judge the effect only after the window closes. Do not move tCPA / tROAS targets and budgets in the same step - one variable at a time; when scaling with a target, expect to loosen the target slightly as volume grows and say so in the plan. 2026 note: campaigns exposed to an AI Max auto-upgrade (auto-created assets and campaign-level broad match: from September 2026; DSA: from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]) should not anchor a long scaling program without naming the upgrade as a moving part.
 
 Use conservative scaling by default:
 
@@ -167,7 +167,7 @@ If the user asks for aggressive scaling, clearly state the efficiency risk.
 
 ## Practical example
 
-D2C subscription brand currently spending $45K/month on Google Ads, target ROAS 3.5. User asks: "where can we add $5K/month next month". Claude classifies all 14 campaigns: 2 campaigns at ROAS 4.8 (above target) with 38% IS lost to budget = scale candidates with $8–12K monthly capacity, 1 campaign at ROAS 4.2 (above target) but 0% IS lost to budget = hold (already maxed on demand), 3 campaigns at ROAS 1.9–2.6 (below target) = reduce budget 30%, 1 campaign at $1,800 spend over 21 days with 0 conversions = pause (sufficient data), 7 campaigns within target band = hold. Net plan delivered: take $5,400 from underperforming campaigns ($3,600 reduce + $1,800 pause), add $5,000 net new budget, total $10,400 redirected to 2 scale candidates. Projected total spend: $50,000/month with blended ROAS 4.1 vs 3.5 target — efficiency improvement comes from reallocation, not just new budget. Monitoring plan: review at days 7, 14, 30 with rollback if blended ROAS drops below 3.2 or scale candidates lose >0.5 ROAS points.
+Illustrative made-up account, not a real advertiser. D2C subscription brand currently spending $45K/month on Google Ads, target ROAS 3.5. User asks: "where can we add $5K/month next month". Claude classifies all 14 campaigns: 2 campaigns at ROAS 4.8 (above target) with 38% IS lost to budget = scale candidates with $8–12K monthly capacity, 1 campaign at ROAS 4.2 (above target) but 0% IS lost to budget = hold (already maxed on demand), 3 campaigns at ROAS 1.9–2.6 (below target) = reduce budget 30%, 1 campaign at $1,800 spend over 21 days with 0 conversions = pause (sufficient data), 7 campaigns within target band = hold. Net plan delivered: take $5,400 from underperforming campaigns ($3,600 reduce + $1,800 pause), add $5,000 net new budget, total $10,400 redirected to 2 scale candidates. Projected total spend: $50,000/month with blended ROAS 4.1 vs 3.5 target — efficiency improvement comes from reallocation, not just new budget. Monitoring plan: review at days 7, 14, 30 with rollback if blended ROAS drops below 3.2 or scale candidates lose >0.5 ROAS points.
 
 ## Output format
 

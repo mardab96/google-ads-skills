@@ -63,7 +63,7 @@ If the Google Ads MCP server or API access is available, pull the campaign resou
 3. Exclude data inside the conversion lag window from CPA judgements.
 4. Check whether budgets or bid strategy targets changed during the window. A mid-window change makes the averaged share numbers describe two different campaigns at once.
 5. Check whether shared budgets are in use. A campaign can be budget-limited by a pool it does not control alone.
-6. Check 2026 upgrade exposure. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026, which will change their reach characteristics. Flag this before recommending a large funding commitment to those campaigns.
+6. Check 2026 upgrade exposure. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. An upgrade changes reach characteristics. Flag it before recommending a large funding commitment to those campaigns.
 
 ## Analysis workflow
 
@@ -116,7 +116,7 @@ Use these as default heuristics, not hard laws. Adjust to the account's volume, 
 
 Treat a campaign as a **budget case** when:
 
-- lost share to budget is clearly the larger of the two loss figures, roughly 10 percentage points or more as a starting threshold,
+- lost share to budget is clearly the larger of the two loss figures, roughly 10 percentage points or more as a starting threshold [heuristic],
 - CPA or ROAS sits at or better than target,
 - the campaign spends its full daily budget on most days,
 - the search terms it already wins are relevant rather than drifting.
@@ -140,7 +140,7 @@ Do not recommend funding on share alone. A campaign can lose share on queries it
 
 ## Practical example
 
-A lead-gen account spends roughly $28K a month with a target CPA of $95. The client wants to add $8K a month and asks which campaign should absorb it.
+Illustrative made-up account, not a real advertiser. A lead-gen account spends roughly $28K a month with a target CPA of $95. The client wants to add $8K a month and asks which campaign should absorb it.
 
 Four Search campaigns carry the spend. Claude splits the picture rather than ranking by lost share.
 

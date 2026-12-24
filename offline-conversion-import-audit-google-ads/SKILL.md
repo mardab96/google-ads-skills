@@ -169,7 +169,7 @@ Rescue path when GCLID is lost: enhanced conversions for leads (hashed email as 
 
 ## Practical example
 
-A B2B services firm spends roughly $28K per month on Search with a target cost per lead of $90. Reported cost per lead is $76, which looks like a win. The sales director says almost none of the leads are worth calling.
+Illustrative made-up account, not a real advertiser. A B2B services firm spends roughly $28K per month on Search with a target cost per lead of $90. Reported cost per lead is $76, which looks like a win. The sales director says almost none of the leads are worth calling.
 
 Step 1 finds auto-tagging enabled and the click identifier written into a hidden field on the main contact form. It also finds that the demo booking flow, which produces the best leads, runs through a third-party scheduling tool on a separate subdomain, and the identifier is not passed to it. Roughly 40% of leads come through that flow.
 

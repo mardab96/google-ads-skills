@@ -39,14 +39,15 @@ Required fields where available:
 
 - conversion action name
 - source: website, GA4 import, phone, offline, enhanced conversion, app
-- primary vs secondary status
+- primary or secondary status
+- conversion goal and action optimization setting
+- campaign- or account-level goal scope
 - category
 - counting method: one or every
 - attribution model
 - click-through conversion window
 - engaged-view or view-through window, where applicable
 - value settings
-- include in conversions setting
 - tag name
 - trigger name
 - event name
@@ -142,7 +143,7 @@ Post-fix proof (a fix is proven by counts, not configuration):
 
 ## Practical example
 
-Lead-gen agency with $22K/month Google Ads spend, planning a switch to tCPA. Claude audits the tracking stack and surfaces: Form Submit tracked twice (Google Ads native tag and GA4 import both fire on the same submission), inflating reported conversions by ~38% and distorting bidding signals; missing transaction or lead ID prevents proper deduplication; primary conversion is set to Newsletter Signup (micro action, 4x volume of Free Trial Start) which means Smart Bidding optimizes toward low-quality leads; click-through window is 90 days while typical sales cycle is 14 days, stretching credit to early touchpoints. Issues table delivered: 3 high-priority fixes (deduplication, primary swap to Free Trial Start, attribution window adjustment to 30 days), 4 medium-priority (naming consistency, GA4 timezone alignment, legacy tag cleanup, consent mode verification). Verdict: account NOT ready for tCPA migration until duplication is resolved — would otherwise optimize toward inflated and noisy conversion data.
+Illustrative made-up account, not a real advertiser. Lead-gen agency with $22K/month Google Ads spend, planning a switch to tCPA. Claude audits the tracking stack and surfaces: Form Submit tracked twice (Google Ads native tag and GA4 import both fire on the same submission), inflating reported conversions by ~38% and distorting bidding signals; missing transaction or lead ID prevents proper deduplication; primary conversion is set to Newsletter Signup (micro action, 4x volume of Free Trial Start) which means Smart Bidding optimizes toward low-quality leads; click-through window is 90 days while typical sales cycle is 14 days, stretching credit to early touchpoints. Issues table delivered: 3 high-priority fixes (deduplication, primary swap to Free Trial Start, attribution window adjustment to 30 days), 4 medium-priority (naming consistency, GA4 timezone alignment, legacy tag cleanup, consent mode verification). Verdict: account NOT ready for tCPA migration until duplication is resolved — would otherwise optimize toward inflated and noisy conversion data.
 
 ## Output format
 

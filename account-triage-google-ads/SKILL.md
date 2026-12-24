@@ -61,7 +61,7 @@ If the Google Ads MCP server or API access is available, pull campaign, `campaig
 1. Establish the goal before reading a single metric. An account without a stated target cannot be triaged, only described.
 2. Confirm which conversion actions are set to primary. Everything downstream depends on this.
 3. Confirm the conversion lag window and exclude immature data from any performance judgement.
-4. Check the account's 2026 upgrade exposure: campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026. Flag these before recommending structural work that the upgrade will invalidate.
+4. Check the account's 2026 upgrade exposure: campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. Flag these before recommending structural work that the upgrade will invalidate.
 5. Check change history before blaming performance on the market. Most unexplained drops have an entry in the log.
 
 ## Analysis workflow
@@ -133,7 +133,7 @@ Do not issue a verdict when the stated goal is unknown. Ask for it instead.
 
 ## Practical example
 
-An agency inherits a lead-gen account spending roughly $34K/month with a stated target CPA of $120. Triage runs in order rather than jumping to the obvious CPA question.
+Illustrative made-up account, not a real advertiser. An agency inherits a lead-gen account spending roughly $34K/month with a stated target CPA of $120. Triage runs in order rather than jumping to the obvious CPA question.
 
 Layer 1 surfaces the real problem: three conversion actions are set to primary, and two of them fire on the same form submission, one via a thank-you page view and one via a click event added four months later. Reported conversions are inflated, and reported CPA is understated by roughly a third. No optimisation conclusion drawn from this account's history is trustworthy.
 

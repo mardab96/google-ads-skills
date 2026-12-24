@@ -118,7 +118,7 @@ Use these as default heuristics, not hard laws.
 
 A segment may be a safe waste candidate when:
 
-- spend is at least 1.5–2.0x target CPA,
+- spend is at least 1.5–2.0x target CPA [heuristic; the one home for this floor, other skills cite it],
 - conversions are zero or materially below expectation (expected conversions = clicks x the account's baseline CVR; 3+ expected with 0 actual is the signal, below 3 expected is `needs_data` [heuristic]),
 - click volume is sufficient relative to expected CVR,
 - conversion lag has passed,
@@ -152,7 +152,7 @@ Vertical adjustments: lead gen ranks on CRM-verified lead value where available 
 
 ## Practical example
 
-A SaaS client spending $18K/month on Google Ads with target CPA $85. Claude analyzes 60-day data and surfaces three concentrated waste sources: $1,400/month spent on 23 search terms that triggered 142 clicks and zero conversions (broad match drift to informational queries); $890/month leaking to mobile traffic in two campaigns where mobile CPA is $215 vs $46 desktop; $620/month burned between 11pm and 5am with conversion rate 6x below daily average. Total estimated reducible spend: $2,910/month. Specific actions delivered: 23 negative keywords with match type recommendations, mobile bid adjustment of -45% on two campaigns, ad schedule modification removing the 11pm-5am slot. Confidence rating per cut: 19 marked safe, 4 marked review (assisted conversions present in attribution).
+Illustrative made-up account, not a real advertiser. A SaaS client spending $18K/month on Google Ads with target CPA $85. Claude analyzes 60-day data and surfaces three concentrated waste sources: $1,400/month spent on 23 search terms that triggered 142 clicks and zero conversions (broad match drift to informational queries); $890/month leaking to mobile traffic in two campaigns where mobile CPA is $215 vs $46 desktop; $620/month burned between 11pm and 5am with conversion rate 6x below daily average. Total estimated reducible spend: $2,910/month. Specific actions delivered: 23 negative keywords with match type recommendations, mobile bid adjustment of -45% on two campaigns, ad schedule modification removing the 11pm-5am slot. Confidence rating per cut: 19 marked safe, 4 marked review (assisted conversions present in attribution).
 
 ## Output format
 

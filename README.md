@@ -12,7 +12,7 @@ Version 1 shipped 10 diagnostic and creative skills. Version 2 doubles the pack 
 
 1. **An entry point.** `account-triage-google-ads` establishes what to check first and routes to the right deep-dive skill. Most audits fail because they start in the wrong place, not because the analysis is weak.
 2. **The data layer nobody audits.** Shopping feed quality and offline conversion imports decide what Smart Bidding actually learns from. Both were missing.
-3. **2026 platform reality.** Dynamic Search Ads, automatically created assets, and campaign-level broad match are scheduled to auto-upgrade to AI Max from September 2026. Skills that recommend structural work now flag upgrade exposure before you rebuild something the upgrade will change.
+3. **2026 platform reality.** Per Google Ads (blog post updated 2026-06-11), automatically created assets and campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026, and Dynamic Search Ads from February 2027. Check each campaign's AI Max status before relying on either date. Skills that recommend structural work now flag upgrade exposure before you rebuild something the upgrade will change.
 
 ## What's inside
 
@@ -75,15 +75,33 @@ If you are new to the pack, run them in this sequence rather than picking at ran
 
 ```bash
 git clone https://github.com/mardab96/google-ads-skills.git
-mkdir -p ~/.claude/skills
-cp -r google-ads-skills/*-google-ads google-ads-skills/scripts ~/.claude/skills/
+mkdir -p ~/.claude/skills/scripts
+cp -r google-ads-skills/*-google-ads ~/.claude/skills/
+cp google-ads-skills/scripts/anomaly_scan.py \
+   google-ads-skills/scripts/spike_decompose.py \
+   ~/.claude/skills/scripts/
 ```
 
-That copies the 20 skill folders into your user-level skills directory. Use `.claude/skills/` at the root of a project instead if you want them scoped to one project. Start a new Claude Code session and the skills activate automatically when their description matches the conversation.
+That copies the 20 skill folders and the two helper scripts into your user-level skills directory. Use `.claude/skills/` at the root of a project instead if you want them scoped to one project. Start a new Claude Code session and the skills activate automatically when their description matches the conversation.
 
 ### Option B — Other Claude environments
 
-The skills are plain Markdown with YAML frontmatter and work anywhere Claude can read files. Paste the relevant `SKILL.md` content into context when you want to use it.
+The skills are plain Markdown with YAML frontmatter and work anywhere Claude can read files. Paste the relevant `SKILL.md` content into context when you want to use it. A skill that cites a file under `references/` or `scripts/` works best installed as a folder, so those files resolve; if you paste only the `SKILL.md`, paste the cited file too.
+
+### Check the pack and its helpers
+
+Run these from inside the cloned folder. The install command above does not
+copy them into `~/.claude/skills/`, because other packs ship files with the same
+names.
+
+```bash
+cd google-ads-skills
+python3 scripts/validate-skills.py
+python3 scripts/selftest.py
+```
+
+`selftest.py` runs `anomaly_scan.py` and `spike_decompose.py` on small inputs
+with known answers: a flat baseline, blank cells, and a pure mix shift.
 
 ## How to use
 

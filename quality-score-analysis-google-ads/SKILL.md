@@ -65,7 +65,7 @@ If the Google Ads MCP server or API access is available, pull the keyword view w
 2. Confirm that the component columns are populated. Keywords with too little impression volume commonly report no component values, and those keywords cannot be diagnosed here.
 3. Exclude data inside the conversion lag window before drawing any revenue conclusion.
 4. Note that the reported components describe historical performance relative to other advertisers on the same terms. They lag behind changes and will not update the moment an ad or page is edited.
-5. Check the account's 2026 upgrade exposure. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026. Keyword-level component work in those campaigns may be partly overtaken by that change, so flag it before recommending a long creative programme.
+5. Check the account's 2026 upgrade exposure. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. Keyword-level component work in those campaigns may be partly overtaken by that change, so flag it before recommending a long creative programme.
 6. Check whether the ads in scope are responsive search ads. Call-only ads were deprecated in February 2026 and should not appear in any recommendation.
 
 ## Analysis workflow
@@ -112,7 +112,7 @@ Use these as default heuristics, not hard laws. Adjust every threshold to the ac
 
 Treat a cluster as **high priority** when:
 
-- it carries a meaningful share of account cost, roughly 5% or more as a starting point,
+- it carries a meaningful share of account cost, roughly 5% or more as a starting point [heuristic],
 - at least one component is rated below average,
 - its CPA or ROAS is materially worse than the campaign benchmark,
 - the failing component is one you can actually change.
@@ -136,7 +136,7 @@ Blank-components path: when component columns are empty on most of the spend tie
 
 ## Practical example
 
-An e-commerce account spends roughly $42K a month across Search. The client asks Claude to fix the 118 keywords sitting at Quality Score 4 or below.
+Illustrative made-up account, not a real advertiser. An e-commerce account spends roughly $42K a month across Search. The client asks Claude to fix the 118 keywords sitting at Quality Score 4 or below.
 
 Claude reorders the question around money. Those 118 keywords carry $3,100 of the monthly spend. Meanwhile 14 keywords rated 5 and 6 carry $19,400, and every one of them is marked below average on landing page experience.
 

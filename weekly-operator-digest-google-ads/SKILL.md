@@ -61,7 +61,7 @@ Also ask once, then reuse each period:
 3. Read change history before writing a single explanation. Most of the week's movement has an author.
 4. Check conversion action status. A tracking change mid-period makes the delta a measurement artefact, not performance, and that must lead the digest.
 5. Confirm the goal being reported against. If it was assumed rather than given, say so in the document.
-6. Note 2026 platform exposure once and carry it forward. Campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026. Flag affected campaigns in the digest so the stakeholder is not surprised.
+6. Note 2026 platform exposure once and carry it forward. Campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. Flag affected campaigns in the digest so the stakeholder is not surprised.
 7. Check that no reported campaign relies on a deprecated format. Call-only ads were deprecated in February 2026, and Video Action and Discovery campaigns have been replaced by Demand Gen. Do not describe any of these as current.
 
 ## Analysis workflow
@@ -142,7 +142,7 @@ Variance band method: "normal weekly variance" is computed, not felt - use the t
 
 ## Practical example
 
-A lead-gen account spending about $22K/month, target CPA $130, reporting week ending Sunday.
+Illustrative made-up account, not a real advertiser. A lead-gen account spending about $22K/month, target CPA $130, reporting week ending Sunday.
 
 Integrity passes: conversion actions unchanged, click and conversion trends move together, campaign set identical to the prior week.
 
@@ -229,5 +229,5 @@ List what was missing this period and which conclusion it prevented. Keep this s
 - Keep the period definition, the conversion lag treatment, and the metric set stable across digests. Announce any change to them in the digest itself.
 - The digest routes problems, it does not solve them. Do not embed a full audit inside it.
 - Do not describe deprecated formats as current: call-only ads were deprecated in February 2026, and Video Action and Discovery were replaced by Demand Gen.
-- Flag campaigns exposed to the September 2026 AI Max auto-upgrade so the change does not arrive unannounced.
+- Flag campaigns exposed to an AI Max auto-upgrade so the change does not arrive unannounced.
 - When a threshold in this skill does not fit the account's volume or variance, say which one you adjusted and why.

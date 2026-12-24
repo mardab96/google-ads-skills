@@ -116,7 +116,13 @@ Manual CPC may fit when:
 - the user needs tight CPC control,
 - the campaign is exploratory.
 
-Note on Manual CPC and Enhanced CPC: Enhanced CPC (eCPC) for Search and Display was deprecated effective 2025-03-31 and is no longer available as a standalone strategy on those campaign types. Manual CPC remains documented but availability depends on campaign type. For modern CPC control, use Maximize Clicks with a max CPC limit as a practical equivalent — it preserves CPC ceiling control while allowing the auction to bid up to that limit on better-quality traffic.
+Note on Manual CPC and Enhanced CPC: effective the week of 2025-03-31,
+Enhanced CPC (eCPC) is no longer available for Search and Display campaigns.
+Manual CPC remains documented but availability depends on campaign type.
+Maximize Clicks with a max CPC limit may be considered where it fits the
+campaign objective and available settings. It is not an eCPC equivalent and
+does not guarantee traffic quality; validate the result against the stated
+goal.
 
 Maximize Clicks may fit when:
 
@@ -159,7 +165,7 @@ Target ROAS may fit when:
 
 ## Practical example
 
-Agency inheriting a Google Ads account from a previous freelancer. 12 campaigns, $19K/month spend. Claude maps current bidding setup: 9 campaigns on tCPA, 2 on Maximize Clicks, 1 on Maximize Conversions. Findings: 4 campaigns with 8–15 monthly conversions on tCPA (below the ~30/month threshold for stable Smart Bidding learning), 3 campaigns with tCPA targets 40–60% below historical CPA (artificially capping volume — Smart Bidding throttles to hit unrealistic target, IS lost to bid jumps), 2 brand campaigns on tCPA (better fit: Maximize Conversion Value or even Manual CPC where available, since brand traffic does not benefit from CPA optimization), 2 prospecting campaigns on Maximize Clicks but conversion volume is now 40+/month (data sufficient for tCPA migration). Migration plan delivered: shift 4 volume-constrained campaigns from tCPA to Maximize Conversions, then wait 14 days before judging the results (our rule of thumb; the Learning status itself never lasts more than 7 days), raise tCPA targets 30–40% on volume-constrained campaigns to realistic levels, switch 2 brand campaigns to value-based, migrate 2 prospecting campaigns to tCPA with conservative targets. Risk flagged: never migrate more than 2 campaigns simultaneously, to keep diagnostic clarity if performance shifts.
+Illustrative made-up account, not a real advertiser. Agency inheriting a Google Ads account from a previous freelancer. 12 campaigns, $19K/month spend. Claude maps current bidding setup: 9 campaigns on tCPA, 2 on Maximize Clicks, 1 on Maximize Conversions. Findings: 4 campaigns with 8–15 monthly conversions on tCPA (below the ~30/month threshold for stable Smart Bidding learning), 3 campaigns with tCPA targets 40–60% below historical CPA (artificially capping volume — Smart Bidding throttles to hit unrealistic target, IS lost to bid jumps), 2 brand campaigns on tCPA (better fit: Maximize Conversion Value or even Manual CPC where available, since brand traffic does not benefit from CPA optimization), 2 prospecting campaigns on Maximize Clicks but conversion volume is now 40+/month (data sufficient for tCPA migration). Migration plan delivered: shift 4 volume-constrained campaigns from tCPA to Maximize Conversions, then wait 14 days before judging the results (our rule of thumb; the Learning status itself never lasts more than 7 days), raise tCPA targets 30–40% on volume-constrained campaigns to realistic levels, switch 2 brand campaigns to value-based, migrate 2 prospecting campaigns to tCPA with conservative targets. Risk flagged: never migrate more than 2 campaigns simultaneously, to keep diagnostic clarity if performance shifts.
 
 ## Output format
 

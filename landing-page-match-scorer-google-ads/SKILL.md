@@ -59,7 +59,7 @@ If a page is behind a login, gated, or not yet live, ask for a copy export or a 
 2. Confirm the traffic temperature. A page receiving high-intent bottom-funnel queries is judged differently from one receiving broad research queries.
 3. Read the page on mobile first if the device split shows mobile is the majority of clicks. Most Google Ads traffic in most accounts is mobile.
 4. Note the 2026 ad format context. Call-only ads were deprecated in February 2026, so phone-led campaigns now route to pages and the page must carry the call action that the ad format used to carry alone.
-5. Check whether the ad group uses Dynamic Search Ads or automatically created assets. In those cases the headline the user sees may be generated from page content, which makes message match a function of the page itself rather than a separate creative choice. These formats are subject to auto-upgrade to AI Max from September 2026, so page content will matter more, not less.
+5. Check whether the ad group uses Dynamic Search Ads or automatically created assets. In those cases the headline the user sees may be generated from page content, which makes message match a function of the page itself rather than a separate creative choice. Automatically created assets were scheduled to auto-upgrade to AI Max from September 2026 and Dynamic Search Ads from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11], so page content will matter more, not less; check the campaign's AI Max status.
 6. Establish a baseline conversion rate from the account before calling any page weak. A page converting at 3% is strong in one vertical and poor in another.
 
 ## Analysis workflow
@@ -147,7 +147,7 @@ CVR comparisons per URL need ~200 clicks before they carry a claim [heuristic].
 
 ## Practical example
 
-An account for a commercial roofing contractor spends roughly $12K per month and sends four campaigns to two landing pages. The client's complaint is that CTR looks healthy but the phone is quiet.
+Illustrative made-up account, not a real advertiser. An account for a commercial roofing contractor spends roughly $12K per month and sends four campaigns to two landing pages. The client's complaint is that CTR looks healthy but the phone is quiet.
 
 Scoring across the seven dimensions surfaces a clean split. The emergency repair campaign runs ads promising 24 hour response, but its clicks land on a general services page whose headline reads "Quality Commercial Roofing Since 1998". Message match scores 1, intent alignment 2. The page converts at 1.4% against an account average of 4.1%. The re-roofing campaign points at the same page and converts at 3.9%, which confirms the page itself is not broken, only mismatched for urgent queries.
 

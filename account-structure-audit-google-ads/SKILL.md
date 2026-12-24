@@ -76,7 +76,7 @@ Required columns where available:
 4. Confirm whether imported offline conversions or value-based bidding are used.
 5. Check for recent structural changes that may distort the data.
 
-Upgrade exposure check before proposing structure: campaigns using Dynamic Search Ads, automatically created assets, or campaign-level broad match are subject to auto-upgrade to AI Max from September 2026. Flag them before recommending consolidation, splits, or rebuilds the upgrade would change.
+Upgrade exposure check before proposing structure: campaigns using automatically created assets or campaign-level broad match were scheduled to auto-upgrade to AI Max from September 2026 (Google expected eligible upgrades to finish by the end of September), and Dynamic Search Ads are scheduled from February 2027 [platform guidance: Google Ads blog, updated 2026-06-11]; check each campaign's AI Max setting and change history for what actually happened. Flag them before recommending consolidation, splits, or rebuilds the upgrade would change.
 
 ## Analysis workflow
 
@@ -152,7 +152,7 @@ Migration mechanics every consolidation plan must state: what happens to shared 
 
 ## Practical example
 
-You inherit a Google Ads account from a previous agency. 41 Search and Shopping campaigns, $32K/month spend. Claude maps the structure and surfaces: 22 campaigns with under 15 monthly conversions (Smart Bidding starves below ~30/month for stable learning), 9 campaigns with daily budgets under $20 that exhaust before 11am peak conversion hours (~$2,400/month pre-noon waste), 4 pairs of geographic duplicates that could consolidate using location bid adjustments, 3 abandoned tCPA campaigns with stale targets from two years ago, 7 ad groups with under 5 keywords competing for the same query themes. Recommendation: 41 → 17 campaigns through phased migration. Projected impact: per-campaign learning data triples, ~$2,400/month budget recovered before noon, redundant ad groups consolidated into stronger query coverage. Migration plan staged by traffic volume (low-risk first) with 14-day monitoring per phase.
+Illustrative made-up account, not a real advertiser. You inherit a Google Ads account from a previous agency. 41 Search and Shopping campaigns, $32K/month spend. Claude maps the structure and surfaces: 22 campaigns with under 15 monthly conversions (Smart Bidding starves below ~30/month for stable learning), 9 campaigns with daily budgets under $20 that exhaust before 11am peak conversion hours (~$2,400/month pre-noon waste), 4 pairs of geographic duplicates that could consolidate using location bid adjustments, 3 abandoned tCPA campaigns with stale targets from two years ago, 7 ad groups with under 5 keywords competing for the same query themes. Recommendation: 41 → 17 campaigns through phased migration. Projected impact: per-campaign learning data triples, ~$2,400/month budget recovered before noon, redundant ad groups consolidated into stronger query coverage. Migration plan staged by traffic volume (low-risk first) with 14-day monitoring per phase.
 
 ## Output format
 
